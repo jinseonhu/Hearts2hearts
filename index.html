@@ -308,9 +308,13 @@
         ? upcoming.map(e => cardHTML(e, today, false)).join("")
         : '<div class="empty">예정된 일정이 없습니다.</div>';
 
+      // When a specific type is selected, show its past items directly so the filter is never empty.
+      const expandPast = showPast || currentType !== "전체";
       if (past.length) {
-        html += `<button class="past-toggle" id="pastToggle">${showPast ? "지난 일정 접기 ▲" : "지난 일정 보기 (" + past.length + "개) ▼"}</button>`;
-        if (showPast) {
+        if (currentType === "전체") {
+          html += `<button class="past-toggle" id="pastToggle">${showPast ? "지난 일정 접기 ▲" : "지난 일정 보기 (" + past.length + "개) ▼"}</button>`;
+        }
+        if (expandPast) {
           html += `<div class="section-title">지난 일정 <span class="count">최신순</span></div>`;
           html += past.map(e => cardHTML(e, today, true)).join("");
         }
